@@ -16,6 +16,8 @@ name: render-stopmotion
 
 on:
   workflow_dispatch:          # lanzar a mano desde la pestaña Actions
+  push:                       # cualquier push a main reanuda la fábrica
+    branches: [main]
   schedule:
     - cron: "0 */6 * * *"     # 4 turnos/día, sin cola ni esperas
 

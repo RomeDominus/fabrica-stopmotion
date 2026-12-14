@@ -32,7 +32,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest     # repo público = 4 vCPU / 16 GB
-    timeout-minutes: 350       # < 6 h de tope duro
+    timeout-minutes: 355       # < 6 h de tope duro
     steps:
       - uses: actions/checkout@v4
 
@@ -60,10 +60,10 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           ENGINE: diffusers
-          W: "512"
-          H: "288"
+          W: "1024"
+          H: "576"
           STEPS: "4"
-          MAX_MINUTOS: "330"
+          MAX_MINUTOS: "340"
           HF_HOME: ~/.cache/huggingface
         run: python codigo/worker_cloud.py
 

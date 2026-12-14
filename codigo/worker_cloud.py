@@ -110,11 +110,19 @@ def _render_diffusers(tarea: dict) -> bytes:
 
     if tarea.get("url_keyframe") and not tarea.get("es_keyframe"):
         raw = requests.get(tarea["url_keyframe"], timeout=90).content
-        ref = Image.open(io.BytesIO(raw)).convert("RGB").resize((W, H))
-        img = pipe(prompt=prompt, image=ref,
-                   strength=float(tarea.get("fuerza_img2img") or 0.55),
-                   num_inference_steps=STEPS, guidance_scale=0.0,
-                   generator=gen).images[0]
+        ref = Image.open(io.BytesIO(raw)).convert("RGB").resize((W, H), Image.LANCZOS)
+        kw = dict(prompt=prompt, image=ref,
+                  strength=float(tarea.get("fuerza_img2img") or 0.55),
+                  num_inference_steps=STEPS, guidance_scale=0.0,
+                  generator=gen)
+        try:
+            # diffusers acepta width/height en img2img: fuerza el aspecto 16:9
+            img = pipe(width=W, height=H, **kw).images[0]
+        except TypeError:
+            img = pipe(**kw).images[0]
+        # blindaje: si el pipeline ignoró el tamaño, se reescala al final
+        if img.size != (W, H):
+            img = img.resize((W, H), Image.LANCZOS)
     else:
         img = pipe(prompt=prompt, width=W, height=H,
                    num_inference_steps=STEPS, guidance_scale=0.0,

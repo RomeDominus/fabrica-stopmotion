@@ -1,0 +1,53 @@
+{
+  "escena": 1,
+  "cuadros": [
+    {
+      "cuadro": 0,
+      "es_keyframe": true,
+      "fuerza": 0.0,
+      "prompt": "wide establishing shot of a tiny handmade clay workshop at dawn, wooden shelves with miniature tools and paint jars"
+    },
+    {
+      "cuadro": 1,
+      "es_keyframe": false,
+      "fuerza": 0.42,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    },
+    {
+      "cuadro": 2,
+      "es_keyframe": false,
+      "fuerza": 0.44,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    },
+    {
+      "cuadro": 3,
+      "es_keyframe": false,
+      "fuerza": 0.46,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    },
+    {
+      "cuadro": 4,
+      "es_keyframe": false,
+      "fuerza": 0.48,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    },
+    {
+      "cuadro": 5,
+      "es_keyframe": false,
+      "fuerza": 0.5,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    },
+    {
+      "cuadro": 6,
+      "es_keyframe": false,
+      "fuerza": 0.52,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    },
+    {
+      "cuadro": 7,
+      "es_keyframe": false,
+      "fuerza": 0.54,
+      "prompt": "the same tiny clay workshop, the little clay puppeteer slowly lifting a tiny chisel, slight change of pose"
+    }
+  ]
+}

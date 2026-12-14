@@ -62,7 +62,7 @@ jobs:
           ENGINE: diffusers
           W: "512"
           H: "288"
-          STEPS: "4"
+          STEPS: "3"
           MAX_MINUTOS: "340"
           HF_HOME: ~/.cache/huggingface
         run: python codigo/worker_cloud.py
